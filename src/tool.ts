@@ -33,7 +33,10 @@ const DESCRIPTION =
   'Give one value per label in every series. Answer the user from the returned summary; ' +
   'do not invent numbers that are not in it.'
 
-export const chartParameters = {
+/** The schema type openloops expects, read from the Tool constructor so it stays in sync. */
+type InputSchema = ConstructorParameters<typeof Tool>[0]['parameters']
+
+export const chartParameters: InputSchema = {
   type: 'object',
   properties: {
     type: { type: 'string', enum: ['bar', 'line', 'pie'], description: 'Kind of chart.' },

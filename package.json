@@ -46,11 +46,11 @@
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "peerDependencies": {
-    "openloops": ">=0.11.0"
+    "openloops": "^0.27.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "openloops": ">=0.11.0",
+    "openloops": "^0.27.0",
     "typescript": "^5.9.0"
   }
 }
