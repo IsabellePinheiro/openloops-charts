@@ -24,3 +24,13 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Smoke test the built package
+        run: |
+          node --input-type=module -e "
+            import { chartTool, renderChart } from 'openloops-charts'
+            import { renderChart as r2 } from 'openloops-charts/render'
+            if (!chartTool || renderChart !== r2) process.exit(1)
+            console.log(r2({ type: 'bar', title: 'ok', labels: ['a'], series: [{ name: 's', values: [1] }] }).summary)
+          "
+      - name: Show what would be published
+        run: npm pack --dry-run

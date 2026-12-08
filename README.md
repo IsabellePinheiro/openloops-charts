@@ -1,8 +1,12 @@
 # openloops-charts
 
+[![CI](https://github.com/IsabellePinheiro/openloops-charts/actions/workflows/ci.yml/badge.svg)](https://github.com/IsabellePinheiro/openloops-charts/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/openloops-charts)](https://www.npmjs.com/package/openloops-charts)
+[![license](https://img.shields.io/npm/l/openloops-charts)](./LICENSE)
+
 A chart tool for [openloops](https://github.com/jbarcosdev/openloops) agents. The agent passes data it already has and gets back a bar, line or pie chart as an accessible SVG, plus a plain-text summary it can read.
 
-![Bar chart example](./examples/bar.svg)
+![Bar chart example](https://raw.githubusercontent.com/IsabellePinheiro/openloops-charts/main/examples/bar.svg)
 
 - **No dependencies.** The SVG is built as a string, so it runs in Node, edge runtimes and the browser.
 - **Made for the model.** The model can't see images, so every chart comes with a summary of the real numbers (highest, lowest, totals, trend, pie shares). The model answers from that summary instead of guessing.
@@ -51,7 +55,7 @@ and gets back:
 }
 ```
 
-![Line chart example](./examples/line.svg)
+![Line chart example](https://raw.githubusercontent.com/IsabellePinheiro/openloops-charts/main/examples/line.svg)
 
 ### Store charts outside the conversation
 
@@ -89,7 +93,7 @@ const { svg, summary } = renderChart({
 })
 ```
 
-![Pie chart example](./examples/pie.svg)
+![Pie chart example](https://raw.githubusercontent.com/IsabellePinheiro/openloops-charts/main/examples/pie.svg)
 
 ## API
 
