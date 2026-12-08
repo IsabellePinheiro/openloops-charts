@@ -1,0 +1,56 @@
+{
+  "name": "openloops-charts",
+  "version": "0.1.0",
+  "description": "Chart tool for openloops agents: bar, line and pie charts as accessible SVG, with a text summary the model can read.",
+  "keywords": [
+    "openloops",
+    "ai-agents",
+    "agent-tools",
+    "charts",
+    "svg",
+    "data-visualization"
+  ],
+  "license": "Apache-2.0",
+  "author": "Isabelle Pinheiro",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GITHUB_USER/openloops-charts.git"
+  },
+  "homepage": "https://github.com/GITHUB_USER/openloops-charts#readme",
+  "bugs": "https://github.com/GITHUB_USER/openloops-charts/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./render": {
+      "types": "./dist/render-only.d.ts",
+      "default": "./dist/render-only.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "node --test --experimental-strip-types \"test/*.test.ts\"",
+    "examples": "node --experimental-strip-types examples/render-examples.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "openloops": ">=0.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "openloops": ">=0.11.0",
+    "typescript": "^5.9.0"
+  }
+}

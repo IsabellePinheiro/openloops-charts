@@ -1,0 +1,42 @@
+name: Publish to npm
+
+# Runs when a version tag is pushed: npm version patch && git push --follow-tags
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write # lets npm sign the provenance statement with this workflow's identity
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest # provenance needs a GitHub-hosted runner
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24' # ships npm 11.5.1+, needed for trusted publishing
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false # never use a cache in release builds
+
+      - name: Check that the tag matches package.json
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $VERSION" >&2
+            exit 1
+          fi
+
+      - run: npm ci --ignore-scripts # no install hooks from any dependency
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      # With a trusted publisher configured on npmjs.com, npm authenticates through OIDC and
+      # needs no token. NPM_TOKEN is only used for the very first release, before the
+      # package exists on npm; delete the secret once trusted publishing is set up.
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
