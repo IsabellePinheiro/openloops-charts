@@ -14,10 +14,10 @@
   "author": "Isabelle Pinheiro",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GITHUB_USER/openloops-charts.git"
+    "url": "git+https://github.com/IsabellePinheiro/openloops-charts.git"
   },
-  "homepage": "https://github.com/GITHUB_USER/openloops-charts#readme",
-  "bugs": "https://github.com/GITHUB_USER/openloops-charts/issues",
+  "homepage": "https://github.com/IsabellePinheiro/openloops-charts#readme",
+  "bugs": "https://github.com/IsabellePinheiro/openloops-charts/issues",
   "type": "module",
   "sideEffects": false,
   "exports": {
